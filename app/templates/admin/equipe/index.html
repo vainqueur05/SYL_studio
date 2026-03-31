@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="font-playfair text-white">Nos <span class="text-gold">Experts</span></h2>
+        <a href="{{ url_for('admin.add_membre') }}" class="btn btn-gold px-4">+ Nouveau Membre</a>
+    </div>
+
+    <div class="row g-4">
+        {% for m in membres %}
+        <div class="col-md-4">
+            <div class="card bg-card border-secondary h-100 shadow-sm">
+                <div class="position-relative">
+                    {% if m.photo_profil %}
+                    <img src="{{ url_for('static', filename='uploads/equipe/' + m.photo_profil) }}" 
+                         class="card-img-top" style="height: 300px; object-fit: cover;">
+                    {% else %}
+                    <div class="bg-secondary d-flex align-items-center justify-content-center" style="height: 300px;">
+                        <i class="bi bi-person fs-1"></i>
+                    </div>
+                    {% endif %}
+                    <div class="position-absolute top-0 end-0 p-2">
+                        <span class="badge bg-gold text-dark">{{ m.specialite }}</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title font-playfair text-white">{{ m.nom }}</h5>
+                    <p class="card-text text-black small">{{ m.bio[:100] }}...</p>
+                    <div class="d-flex justify-content-between mt-3">
+                        <a href="{{ url_for('admin.edit_membre', id=m.id) }}" class="btn btn-sm btn-outline-info">Modifier</a>
+                        <form action="{{ url_for('admin.delete_membre', id=m.id) }}" method="POST" onsubmit="return confirm('Retirer ce membre ?');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Supprimer</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="col-12 text-center py-5">
+            <p class="text-black">Aucun membre enregistré pour le moment.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

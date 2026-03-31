@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block title %}Réservez votre séance | SYL Studio{% endblock %}
+
+{% block content %}
+<div class="container py-5 mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="text-center mb-5">
+                <h1 class="font-playfair text-gold display-4">Réservation Privée</h1>
+                <p class="text-muted">Personnalisez votre moment de détente au Studio.</p>
+            </div>
+
+            <form action="{{ url_for('main.reserver') }}" method="POST" id="bookingForm" class="row g-4">
+                <div class="col-md-8">
+                    <div class="card bg-card border-secondary p-4 mb-4">
+                        <h4 class="text-white mb-4 small-caps"><i class="bi bi-scissors text-gold me-2"></i> 1. Choisissez votre prestation</h4>
+                        <div class="row g-3">
+                            {% for s in services %}
+                            <div class="col-md-6">
+                                <input type="radio" name="service_id" id="ser_{{ s.id }}" value="{{ s.id }}" 
+                                       data-name="{{ s.name }}" data-price="{{ s.price }}" class="btn-check" required>
+                                <label class="card bg-dark border-secondary p-3 selection-card h-100" for="ser_{{ s.id }}">
+                                    <div class="d-flex justify-content-between">
+                                        <span class="text-white small fw-bold">{{ s.name }}</span>
+                                        <span class="text-gold x-small">{{ "{:,.0f}".format(s.price) }} FC</span>
+                                    </div>
+                                </label>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="card bg-card border-secondary p-4 mb-4">
+                        <h4 class="text-white mb-4 small-caps"><i class="bi bi-person-badge text-gold me-2"></i> 2. Choisissez votre Expert</h4>
+                        <div class="row g-3">
+                            {% for m in experts %}
+                            <div class="col-md-4 text-center">
+                                <input type="radio" name="expert_id" id="exp_{{ m.id }}" value="{{ m.id }}" 
+                                       data-name="{{ m.nom }}" class="btn-check" required>
+                                <label class="card bg-dark border-secondary p-3 selection-card h-100" for="exp_{{ m.id }}">
+                                    <img src="{{ url_for('static', filename='uploads/equipe/' + m.photo_profil) }}" 
+                                         class="rounded-circle mx-auto mb-2 border border-gold" style="width: 50px; height: 50px; object-fit: cover;">
+                                    <span class="text-white d-block x-small fw-bold">{{ m.nom }}</span>
+                                </label>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="card bg-card border-secondary p-4">
+                        <h4 class="text-white mb-4 small-caps"><i class="bi bi-clock text-gold me-2"></i> 3. Date & Heure</h4>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <input type="date" name="date" id="resDate" class="form-control bg-dark border-secondary text-white" required min="{{ today }}">
+                            </div>
+                            <div class="col-md-6">
+                                <input type="time" name="heure" id="resHeure" class="form-control bg-dark border-secondary text-white" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card bg-card border-gold p-4 sticky-top" style="top: 100px;">
+                        <h5 class="text-gold font-playfair mb-4 border-bottom border-secondary pb-2">Votre Résumé</h5>
+                        
+                        <div id="summary" class="text-white small">
+                            <p class="mb-2">Prestation: <span id="sum-service" class="text-muted float-end">---</span></p>
+                            <p class="mb-2">Expert: <span id="sum-expert" class="text-muted float-end">---</span></p>
+                            <p class="mb-2">Date: <span id="sum-date" class="text-muted float-end">---</span></p>
+                            <p class="mb-2">Heure: <span id="sum-time" class="text-muted float-end">---</span></p>
+                            <hr class="border-secondary">
+                            <p class="fw-bold fs-5">Total: <span id="sum-price" class="text-gold float-end">0 FC</span></p>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-top border-secondary">
+                            <input type="text" name="nom" class="form-control bg-dark border-secondary text-white mb-2" placeholder="Votre Nom" required>
+                            <input type="tel" name="telephone" class="form-control bg-dark border-secondary text-white mb-3" placeholder="WhatsApp" required>
+                            <button type="submit" class="btn btn-gold w-100 py-3 fw-bold">FINALISER <i class="bi bi-chevron-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Petit script pour mettre à jour le résumé en direct
+    document.querySelectorAll('.btn-check').forEach(input => {
+        input.addEventListener('change', () => {
+            if (input.name === 'service_id') {
+                document.getElementById('sum-service').innerText = input.dataset.name;
+                document.getElementById('sum-price').innerText = input.dataset.price + " FC";
+            }
+            if (input.name === 'expert_id') {
+                document.getElementById('sum-expert').innerText = input.dataset.name;
+            }
+        });
+    });
+
+    document.getElementById('resDate').addEventListener('change', (e) => {
+        document.getElementById('sum-date').innerText = e.target.value;
+    });
+    document.getElementById('resHeure').addEventListener('change', (e) => {
+        document.getElementById('sum-time').innerText = e.target.value;
+    });
+</script>
+
+<style>
+    .selection-card { transition: 0.3s; cursor: pointer; border-radius: 8px; }
+    .btn-check:checked + .selection-card { border-color: var(--gold) !important; background: rgba(212, 175, 55, 0.1) !important; transform: scale(1.02); }
+    .selection-card:hover { border-color: #555; }
+    .small-caps { font-variant: small-caps; letter-spacing: 1px; }
+</style>
+{% endblock %}

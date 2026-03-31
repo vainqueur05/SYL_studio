@@ -1,0 +1,23 @@
+.contact-icon-box {
+    width: 50px;
+    height: 50px;
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    transition: 0.3s;
+}
+.contact-item:hover .contact-icon-box {
+    background: var(--gold);
+    color: black !important;
+}
+.contact-item:hover .contact-icon-box i {
+    color: black !important;
+}
+.map-container {
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    padding: 10px;
+    background: #111;
+}

@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card bg-card border-gold shadow-lg">
+                <div class="card-header bg-transparent border-secondary py-3 d-flex justify-content-between align-items-center">
+                    <h2 class="font-playfair text-gold mb-0">Modifier le Profil</h2>
+                    
+                    <form action="{{ url_for('admin.delete_membre', id=membre.id) }}" method="POST" onsubmit="return confirm('Êtes-vous sûr de vouloir retirer cet expert de l\'équipe ?');">
+                        <button type="submit" class="btn btn-outline-danger btn-sm">
+                            <i class="bi bi-trash me-2"></i>Supprimer
+                        </button>
+                    </form>
+                </div>
+                <div class="card-body p-4">
+                    <form method="POST" enctype="multipart/form-data">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label small text-gold">Nom Complet</label>
+                                <input type="text" name="nom" class="form-control bg-dark text-white border-secondary" value="{{ membre.nom }}" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label small text-gold">Spécialité</label>
+                                <input type="text" name="specialite" class="form-control bg-dark text-white border-secondary" value="{{ membre.specialite }}" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label small text-gold">Bio / Parcours (Court)</label>
+                            <textarea name="bio" rows="4" class="form-control bg-dark text-white border-secondary">{{ membre.bio }}</textarea>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label small text-gold d-block">Photo de Profil</label>
+                            <div class="d-flex align-items-start gap-3">
+                                <div id="preview-container" class="border border-secondary rounded overflow-hidden" style="width: 150px; height: 150px; background-color: #1a1a1a;">
+                                    {% if membre.photo_profil %}
+                                        <img id="image-preview" src="{{ url_for('static', filename='uploads/equipe/' + membre.photo_profil) }}" alt="Aperçu" class="w-100 h-100" style="object-fit: cover;">
+                                    {% else %}
+                                        <img id="image-preview" src="#" alt="Aperçu" class="w-100 h-100 d-none" style="object-fit: cover;">
+                                        <div id="placeholder-icon" class="d-flex h-100 align-items-center justify-content-center">
+                                            <i class="bi bi-person-bounding-box fs-1 text-gold"></i>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                                <div class="flex-grow-1">
+                                    <input type="file" name="photo_profil" id="photo_input" class="form-control bg-dark text-white border-secondary" accept="image/*">
+                                    <p class="text-gold x-small mt-2">Laissez vide pour conserver la photo actuelle. L'importation d'une nouvelle photo écrasera l'ancienne physiquement sur le disque.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between border-top border-secondary pt-4">
+                            <a href="{{ url_for('admin.manage_equipe') }}" class="btn btn-outline-secondary px-4">Annuler</a>
+                            <button type="submit" class="btn btn-gold px-5 text-dark fw-bold">Mettre à jour</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('photo_input').onchange = function (evt) {
+        const [file] = this.files;
+        if (file) {
+            const preview = document.getElementById('image-preview');
+            const placeholder = document.getElementById('placeholder-icon');
+            preview.src = URL.createObjectURL(file);
+            preview.classList.remove('d-none');
+            if (placeholder) {
+                placeholder.classList.add('d-none');
+            }
+        }
+    }
+</script>
+{% endblock %}

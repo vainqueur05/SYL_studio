@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="font-playfair text-white">Modération des <span class="text-gold">Avis</span></h2>
+        <span class="badge bg-secondary">{{ avis|length }} avis au total</span>
+    </div>
+
+    <div class="row g-4">
+        {% for a in avis %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card bg-card border-{{ 'success' if a.is_public else 'warning' }} h-100 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-2">
+                        <h5 class="text-white mb-0">{{ a.nom_client }}</h5>
+                        <div class="text-gold">
+                            {% for i in range(a.note) %}<i class="bi bi-star-fill small"></i>{% endfor %}
+                        </div>
+                    </div>
+                    <p class="text-muted small mb-3 fst-italic">"{{ a.message }}"</p>
+                    <div class="text-muted x-small mb-3">Reçu le : {{ a.date_post.strftime('%d/%m/%Y') }}</div>
+                    
+                    <div class="d-flex gap-2">
+                        <a href="{{ url_for('admin.toggle_avis', id=a.id) }}" 
+                           class="btn btn-sm {{ 'btn-outline-warning' if a.is_public else 'btn-success' }} w-100">
+                            {{ 'Masquer' if a.is_public else 'Approuver' }}
+                        </a>
+                        <form action="{{ url_for('admin.delete_avis', id=a.id) }}" method="POST" class="w-100" onsubmit="return confirm('Supprimer cet avis ?');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger w-100">Supprimer</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="col-12 text-center py-5">
+            <p class="text-muted">Aucun témoignage reçu pour le moment.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

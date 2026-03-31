@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card bg-card border-gold shadow-lg">
+                <div class="card-header bg-transparent border-secondary py-3">
+                    <h2 class="font-playfair text-gold mb-0">Nouveau Service</h2>
+                </div>
+                <div class="card-body p-4">
+                    <form method="POST" enctype="multipart/form-data">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label small text-gold bold">Nom de la prestation</label>
+                                <input type="text" name="name" class="form-control bg-dark text-white border-secondary" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label small text-gold bold">Catégorie</label>
+                                <select name="category" class="form-select bg-dark text-white border-secondary">
+                                    <option value="Coiffure">Coiffure</option>
+                                    <option value="Soin">Soin</option>
+                                    <option value="Barbe">Barbe</option>
+                                    <option value="Teinture">Teinture</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label small text-gold bold">Prix (FC)</label>
+                                <input type="number" name="price" class="form-control bg-dark text-white border-secondary" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label small text-gold bold">Durée (minutes)</label>
+                                <input type="number" name="duration" class="form-control bg-dark text-white border-secondary" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label small text-gold bold">Description</label>
+                            <textarea name="description" rows="3" class="form-control bg-dark text-white border-secondary"></textarea>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label small text-gold bold">Image illustrative (Auto-optimisée)</label>
+                            <input type="file" name="service_image" class="form-control bg-dark text-white border-secondary" accept="image/*">
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <a href="{{ url_for('admin.manage_services') }}" class="btn btn-outline-secondary px-4">Annuler</a>
+                            <button type="submit" class="btn btn-gold px-5">Enregistrer</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

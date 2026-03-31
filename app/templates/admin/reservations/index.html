@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="font-playfair text-white">Carnet de <span class="text-gold">Rendez-vous</span></h2>
+        <div class="text-muted small">Aujourd'hui : {{ today.strftime('%d %B %Y') }}</div>
+    </div>
+
+    <div class="card bg-card border-secondary shadow">
+        <div class="table-responsive">
+            <table class="table table-dark table-hover align-middle mb-0">
+                <thead class="bg-black">
+                    <tr>
+                        <th class="ps-4">Client</th>
+                        <th>Service</th>
+                        <th>Expert</th>
+                        <th>Date & Heure</th>
+                        <th>Statut</th>
+                        <th class="text-end pe-4">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in reservations %}
+                    <tr>
+                        <td class="ps-4">
+                            <div class="fw-bold">{{ r.nom_client }}</div>
+                            <div class="text-muted x-small">{{ r.telephone }}</div>
+                        </td>
+                        <td><span class="text-gold">{{ r.service.name }}</span></td>
+                        <td>{{ r.expert.nom }}</td>
+                        <td>
+                            <div class="{% if r.date_reservation == today %}text-warning fw-bold{% endif %}">
+                                {{ r.date_reservation.strftime('%d/%m/%Y') }}
+                            </div>
+                            <div class="small">{{ r.heure_debut.strftime('%H:%M') }}</div>
+                        </td>
+                        <td>
+                            {% if r.statut == 'En attente' %}
+                                <span class="badge btn-outline-warning">En attente</span>
+                            {% elif r.statut == 'Confirmé' %}
+                                <span class="badge bg-success">Confirmé</span>
+                            {% elif r.statut == 'Annulé' %}
+                                <span class="badge bg-danger">Annulé</span>
+                            {% else %}
+                                <span class="badge bg-secondary">Terminé</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-end pe-4">
+                            {% if r.statut == 'En attente' %}
+                                {# Préparation du message WhatsApp automatique #}
+                                {% set message = "Bonjour " + r.nom_client + ", c'est SYL Studio. Nous confirmons votre rendez-vous pour " + r.service.name + " le " + r.date_reservation.strftime('%d/%m/%Y') + " à " + r.heure_debut.strftime('%H:%M') + ". À bientôt !" %}
+                                
+                                {# Bouton WhatsApp #}
+                                <a href="https://wa.me/{{ r.telephone|replace(' ', '')|replace('+', '') }}?text={{ message|urlencode }}" 
+                                   target="_blank" 
+                                   class="btn btn-sm btn-outline-success me-1" 
+                                   title="Envoyer confirmation WhatsApp">
+                                    <i class="bi bi-whatsapp"></i>
+                                </a>
+
+                                {# Bouton Confirmer (Interne) #}
+                                <a href="{{ url_for('admin.update_reservation_status', id=r.id, nouveau_statut='Confirmé') }}" 
+                                   class="btn btn-sm btn-success me-1" 
+                                   title="Marquer comme confirmé">
+                                    <i class="bi bi-check-lg"></i>
+                                </a>
+                            {% endif %}
+                            
+                            {% if r.statut != 'Annulé' %}
+                                {# Bouton Annuler #}
+                                <a href="{{ url_for('admin.update_reservation_status', id=r.id, nouveau_statut='Annulé') }}" 
+                                   class="btn btn-sm btn-outline-danger" 
+                                   title="Annuler le rendez-vous">
+                                    <i class="bi bi-x-lg"></i>
+                                </a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center py-5 text-muted">Aucune réservation enregistrée.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

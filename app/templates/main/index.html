@@ -1,0 +1,281 @@
+{% extends "base.html" %}
+
+{% block title %}SYL Studio | L'Excellence à Lubumbashi{% endblock %}
+
+{% block content %}
+
+<section class="hero-premium d-flex align-items-center justify-content-center text-center">
+    <div class="hero-overlay"></div>
+    <div class="container position-relative py-5" data-aos="fade-down">
+        <span class="text-gold text-uppercase fw-bold letter-spacing-3 mb-3 d-block small-caps">L'art de la perfection</span>
+        <h1 class="font-playfair text-white display-3 mb-4">Prêt pour votre <span class="text-gold italic">Signature Style</span> ?</h1>
+        <p class="text-light opacity-75 mb-5 mx-auto lead" style="max-width: 700px; font-weight: 300;">
+            Plongez dans l'univers de l'élite de Lubumbashi. Nos experts façonnent votre image avec une précision chirurgicale et un soin inégalé.
+        </p>
+        <div class="d-flex flex-column flex-md-row justify-content-center gap-3">
+            <a href="{{ url_for('main.booking_page') }}" class="btn btn-gold btn-lg px-5 py-3 fw-bold">
+                RÉSERVER L'EXPÉRIENCE <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+            <a href="#portfolio" class="btn btn-outline-light btn-lg px-5 py-3">
+                NOTRE ART
+            </a>
+        </div>
+    </div>
+</section>
+
+<section id="services" class="py-5 bg-black">
+    <div class="container py-5">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="font-playfair text-gold display-4">Nos Rituels</h2>
+            <p class="text-muted italic">Plus qu'un soin, une transformation</p>
+            <div class="mx-auto bg-gold mt-3" style="width: 60px; height: 1px;"></div>
+        </div>
+        
+        <div class="row g-4">
+            {% for s in services %}
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="{{ loop.index * 100 }}">
+                <div class="card h-100 bg-luxury-card border-0 overflow-hidden">
+                    <div class="service-img-container">
+                        {% if s.image_url %}
+                        <img src="{{ url_for('static', filename='uploads/services/' + s.image_url) }}" class="img-fluid service-zoom">
+                        {% endif %}
+                        <div class="service-price-badge">{{ "{:,.0f}".format(s.price) }} FC</div>
+                    </div>
+                    <div class="card-body p-4 bg-gradient-dark">
+                        <h4 class="text-white font-playfair mb-3">{{ s.name }}</h4>
+                        <div class="d-flex align-items-center text-gold small mb-3">
+                            <i class="bi bi-clock-history me-2"></i> {{ s.duration }} min de précision
+                        </div>
+                        <p class="text-muted small mb-0 opacity-75">Un service exclusif SYL Studio utilisant les produits les plus prestigieux du marché.</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section id="portfolio" class="py-5 bg-dark position-relative">
+    <div class="container-fluid px-4 py-5">
+        <div class="row mb-5 align-items-end">
+            <div class="col-md-8">
+                <h2 class="font-playfair text-white display-5 m-0">Galerie de <span class="text-gold">Prestige</span></h2>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <p class="text-muted small text-uppercase letter-spacing-2 m-0">#SYLStudioLubumbashi</p>
+            </div>
+        </div>
+        
+        <div class="row g-2">
+            {% for p in portfolio %}
+            <div class="col-lg-3 col-md-4 col-6" data-aos="zoom-in">
+                <div class="portfolio-wrapper">
+                    <img src="{{ url_for('static', filename='uploads/portfolio/' + p.image_path) }}" class="img-fluid portfolio-img">
+                    <div class="portfolio-overlay">
+                        <i class="bi bi-plus-lg text-white fs-1"></i>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-black overflow-hidden border-top border-secondary">
+    <div class="container py-5">
+        <div class="row align-items-center">
+            <div class="col-lg-4 mb-5 mb-lg-0" data-aos="fade-right">
+                <h2 class="font-playfair text-white display-5 mb-4 italic">La voix de nos <span class="text-gold">Ambassadeurs</span></h2>
+                <p class="text-white">Chaque client est unique. Découvrez leurs témoignages sur l'expérience SYL.</p>
+                <div class="mt-4">
+                    <span class="display-4 text-gold fw-bold">4.5</span>
+                    <span class="text-white">/ 5 de satisfaction</span>
+                </div>
+            </div>
+            <div class="col-lg-8">
+                <div class="row g-4">
+                    {% for a in avis[:2] %} <div class="col-md-6" data-aos="fade-left">
+                        <div class="testimonial-card p-4 h-100">
+                            <i class="bi bi-quote text-gold display-4 opacity-25"></i>
+                            <p class="text-light fs-5 mb-4">"{{ a.message }}"</p>
+                            <div class="d-flex align-items-center justify-content-between border-top border-secondary pt-3">
+                                <span class="text-gold small-caps fw-bold">{{ a.nom_client }}</span>
+                                <div class="text-gold x-small">
+                                    {% for i in range(a.note) %}<i class="bi bi-star-fill"></i>{% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-dark">
+    <div class="container py-5">
+        <div class="luxury-form-container mx-auto p-5" data-aos="flip-up">
+            <h3 class="font-playfair text-white text-center mb-5">Laissez votre <span class="text-gold">Empreinte</span></h3>
+            <form action="{{ url_for('main.laisser_avis') }}" method="POST">
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="form-floating mb-3">
+                            <input type="text" name="nom" class="form-control luxury-input" id="nameInput" placeholder="Nom" required>
+                            <label for="nameInput" class="text-gold">Votre Nom</label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-floating mb-3">
+                            <select name="note" class="form-select luxury-input" id="noteInput">
+                                <option value="5">Exceptionnel (5/5)</option>
+                                <option value="4">Très Satisfait (4/5)</option>
+                                <option value="3">Satisfait (3/5)</option>
+                            </select>
+                            <label for="noteInput" class="text-gold">Note</label>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-floating mb-4">
+                            <textarea name="message" class="form-control luxury-input" id="msgInput" style="height: 120px" placeholder="Message" required></textarea>
+                            <label for="msgInput" class="text-gold">Partagez votre expérience...</label>
+                        </div>
+                    </div>
+                    <div class="col-12 text-center">
+                        <button type="submit" class="btn btn-gold btn-lg px-5">PUBLIER MON TÉMOIGNAGE</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="py-5 bg-black border-top border-secondary border-opacity-25">
+    <div class="container py-5">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-5" data-aos="fade-right">
+                <h2 class="font-playfair text-gold display-5 mb-4 italic">Où nous <span class="text-white">Trouver</span> ?</h2>
+                <p class="text-muted mb-5">Situé au cœur de Lubumbashi, notre studio est un sanctuaire dédié à votre style. Passez nous voir ou réservez votre créneau exclusif.</p>
+                
+                <div class="contact-item d-flex align-items-center mb-4">
+                    <div class="contact-icon-box me-3">
+                        <i class="bi bi-geo-alt-fill text-gold"></i>
+                    </div>
+                    <div>
+                        <h6 class="text-white mb-0 small-caps">Adresse Prestige</h6>
+                        <p class="text-white mb-0 small">Lubumbashi, Haut-Katanga, RD Congo</p>
+                    </div>
+                </div>
+
+                <div class="contact-item d-flex align-items-center mb-4">
+                    <div class="contact-icon-box me-3">
+                        <i class="bi bi-telephone-fill text-gold"></i>
+                    </div>
+                    <div>
+                        <h6 class="text-white mb-0 small-caps">Conciergerie</h6>
+                        <p class="text-white mb-0 small">+243 89 528 89 81</p>
+                    </div>
+                </div>
+
+                <div class="contact-item d-flex align-items-center">
+                    <div class="contact-icon-box me-3">
+                        <i class="bi bi-clock-fill text-gold"></i>
+                    </div>
+                    <div>
+                        <h6 class="text-white mb-0 small-caps">Horaires SYL</h6>
+                        <p class="text-white mb-0 small">Lun - Sam : 08h00 - 20h00</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-7" data-aos="zoom-in">
+                <div class="map-container shadow-lg">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d125211.7744383416!2d27.397025816406253!3d-11.669865000000005!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x19723ea6f0011559%3A0x629555f269d0388d!2sLubumbashi!5e0!3m2!1sfr!2scd!4v1711760000000!5m2!1sfr!2scd" 
+                        width="100%" 
+                        height="400" 
+                        style="border:0; filter: invert(90%) hue-rotate(180deg) brightness(95%) contrast(90%);" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<a href="https://wa.me/243XXXXXXXXX" class="whatsapp-float" target="_blank">
+    <span class="wa-tooltip">Besoin d'aide ?</span>
+    <i class="bi bi-whatsapp"></i>
+</a>
+
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    :root { --gold: #D4AF37; --dark-bg: #0a0a0a; }
+
+    /* Hero Animation */
+    .hero-premium {
+        min-height: 80vh;
+        background: url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&q=80') center/cover no-repeat;
+        position: relative;
+    }
+    .hero-overlay {
+        position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+        background: linear-gradient(to bottom, rgba(0,0,0,0.8), rgba(0,0,0,0.95));
+    }
+
+    /* Cards & Services */
+    .bg-luxury-card { background: #151515; transition: 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); }
+    .service-img-container { position: relative; overflow: hidden; height: 250px; }
+    .service-zoom { transition: 1.2s ease; width: 100%; height: 100%; object-fit: cover; }
+    .bg-luxury-card:hover .service-zoom { transform: scale(1.1); }
+    .service-price-badge {
+        position: absolute; top: 20px; right: 20px;
+        background: var(--gold); color: black; font-weight: bold;
+        padding: 5px 15px; clip-path: polygon(10% 0%, 100% 0%, 90% 100%, 0% 100%);
+    }
+
+    /* Portfolio */
+    .portfolio-wrapper { position: relative; cursor: crosshair; overflow: hidden; aspect-ratio: 1/1; }
+    .portfolio-img { transition: 0.8s ease; width: 100%; height: 100%; object-fit: cover; filter: grayscale(30%); }
+    .portfolio-overlay {
+        position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(212, 175, 55, 0.8); opacity: 0; transition: 0.4s;
+        display: flex; align-items: center; justify-content: center;
+    }
+    .portfolio-wrapper:hover .portfolio-overlay { opacity: 1; }
+    .portfolio-wrapper:hover .portfolio-img { transform: scale(1.05); filter: grayscale(0%); }
+
+    /* Testimonials */
+    .testimonial-card { border: 1px solid rgba(255,255,255,0.05); background: rgba(255,255,255,0.02); transition: 0.3s; }
+    .testimonial-card:hover { border-color: var(--gold); background: rgba(212, 175, 55, 0.05); }
+
+    /* Inputs Luxe */
+    .luxury-form-container { max-width: 800px; background: #111; border: 1px solid var(--gold); border-radius: 4px; }
+    .luxury-input { background: transparent !important; border: 0 !important; border-bottom: 1px solid #333 !important; color: white !important; border-radius: 0 !important; }
+    .luxury-input:focus { box-shadow: none !important; border-bottom-color: var(--gold) !important; }
+    .luxury-input::placeholder { color: #555; }
+
+    /* WhatsApp Floating with Tooltip */
+    .whatsapp-float {
+        position: fixed; width: 60px; height: 60px; bottom: 40px; right: 40px;
+        background: #25d366; color: white; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 30px; z-index: 1000; box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+    .wa-tooltip {
+        position: absolute; right: 75px; background: white; color: black;
+        padding: 5px 15px; border-radius: 4px; font-size: 14px;
+        white-space: nowrap; opacity: 0; transition: 0.3s; pointer-events: none;
+    }
+    .whatsapp-float:hover .wa-tooltip { opacity: 1; }
+
+    /* Utils */
+    .small-caps { font-variant: small-caps; }
+    .italic { font-style: italic; }
+    .letter-spacing-3 { letter-spacing: 4px; }
+</style>
+{% endblock %}

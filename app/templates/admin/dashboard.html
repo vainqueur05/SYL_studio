@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | SYL Admin{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <h1 class="font-playfair text-white">Tableau de bord <span class="text-gold">Admin</span></h1>
+        <span class="badge bg-gold text-dark p-2 text-uppercase">Sentinel Active</span>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <div class="card bg-card border-secondary text-center p-3 h-100 shadow-sm">
+                <i class="bi bi-scissors fs-1 text-gold mb-2"></i>
+                <h4 class="h2 fw-bold text-white">{{ stats.services }}</h4>
+                <p class="text-white small text-uppercase mb-0">Services</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-card border-secondary text-center p-3 h-100 shadow-sm">
+                <i class="bi bi-people fs-1 text-gold mb-2"></i>
+                <h4 class="h2 fw-bold text-white">{{ stats.equipe }}</h4>
+                <p class="text-white small text-uppercase mb-0">Experts</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-card border-secondary text-center p-3 h-100 shadow-sm">
+                <i class="bi bi-images fs-1 text-gold mb-2"></i>
+                <h4 class="h2 fw-bold text-white">{{ stats.portfolio }}</h4>
+                <p class="text-white small text-uppercase mb-0">Portfolio</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-card border-secondary text-center p-3 h-100 shadow-sm">
+                <i class="bi bi-shield-check fs-1 text-gold mb-2"></i>
+                <h4 class="h2 fw-bold text-white">{{ stats.logs_count }}</h4>
+                <p class="text-white small text-uppercase mb-0">Actions Logguées</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card bg-card border-secondary shadow">
+        <div class="card-header border-secondary bg-transparent py-3">
+            <h5 class="mb-0 font-playfair text-white"><i class="bi bi-activity me-2 text-white"></i>Flux Sentinel - Dernières Actions</h5>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-dark table-hover mb-0 align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="ps-4">Action</th>
+                            <th>Détails</th>
+                            <th>Utilisateur</th>
+                            <th>IP</th>
+                            <th class="pe-4">Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for log in logs %}
+                        <tr>
+                            <td class="ps-4">
+                                <span class="badge bg-outline-gold border-gold text-gold">{{ log.action }}</span>
+                            </td>
+                            <td class="small">{{ log.details }}</td>
+                            <td>{{ log.user.username if log.user else 'Système' }}</td>
+                            <td class="text-white small">{{ log.ip_address }}</td>
+                            <td class="pe-4 small">{{ log.timestamp.strftime('%d/%m/%Y %H:%M') }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="5" class="text-center py-4 text-white">Aucun log enregistré pour le moment.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .bg-card { background-color: #111; }
+    .bg-outline-gold { background: transparent; border: 1px solid #d4af37; font-size: 0.7rem; }
+    .table-light { --bs-table-bg: #1a1a1a; --bs-table-color: #d4af37; border-bottom: 2px solid #d4af37; }
+    .table-hover tbody tr:hover { background-color: rgba(212, 175, 55, 0.05); }
+</style>
+{% endblock %}
